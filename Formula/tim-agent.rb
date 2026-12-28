@@ -2,8 +2,8 @@
 # with npm, which comes with Homebrew's node (also the runtime ta needs).
 class TimAgent < Formula
   desc "Lean coding agent (ta) built on pi's core packages"
-  homepage "https://github.com/bikboy/tim-agent"
-  url "https://raw.githubusercontent.com/bikboy/homebrew-tim-agent/main/tim-agent-0.8.72.tgz"
+  homepage "https://github.com/dev0psai/homebrew-tim-agent"
+  url "https://raw.githubusercontent.com/dev0psai/homebrew-tim-agent/main/tim-agent-0.8.72.tgz"
   sha256 "8578b790622d5ad29efd7680912d7821a03c15241d3c1a707c75592d57a0ecda"
   license "MIT"
 
