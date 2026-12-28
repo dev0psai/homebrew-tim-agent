@@ -32,7 +32,9 @@ class TimAgent < Formula
   end
 
   test do
-    assert_match "tim-agent #{version}", shell_output("#{bin}/tim-agent --version")
+    # "ta X.Y.Z" since the rename (0.8.75), "tim-agent X.Y.Z" before.
+    assert_match(/^(ta|tim-agent) #{Regexp.escape(version.to_s)}$/, shell_output("#{bin}/tim-agent --version").strip)
+    assert_match(/^(ta|tim-agent) #{Regexp.escape(version.to_s)}$/, shell_output("#{bin}/ta --version").strip)
     assert_predicate bin/"ta", :executable?
   end
 end
