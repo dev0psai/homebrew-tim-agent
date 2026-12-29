@@ -1,5 +1,9 @@
 # homebrew-tim-agent
 
+> **Renamed:** tim-agent is now **ta**. Install from the new tap: `brew install dev0psai/ta/ta`
+> (an install from this tap moves there by itself on its next `ta update`). This tap still gets
+> releases for a while, then stops.
+
 tim-agent (`ta`): a coding agent for the terminal, built on pi's core packages.
 
 **macOS / Linux (Homebrew):**
