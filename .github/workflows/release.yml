@@ -26,13 +26,15 @@ jobs:
         run: |
           set -euo pipefail
           v=${TAG#v}
-          exe=windows/tim-agent-$v-setup.exe
-          test -f "$exe" || { echo "::error::$exe is not in $TAG"; exit 1; }
-          (cd windows && sha256sum -c "tim-agent-$v-setup.exe.sha256")
+          # ta-X.Y.Z-setup.exe since 0.8.79, tim-agent-X.Y.Z-setup.exe before.
+          exe=windows/ta-$v-setup.exe
+          [ -f "$exe" ] || exe=windows/tim-agent-$v-setup.exe
+          test -f "$exe" || { echo "::error::no installer for $v in $TAG"; exit 1; }
+          (cd windows && sha256sum -c "$(basename "$exe").sha256")
           (sha256sum -c "tim-agent-$v.tgz.sha256")
           files="$exe $exe.sha256 tim-agent-$v.tgz tim-agent-$v.tgz.sha256"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" $files --clobber
           else
-            gh release create "$TAG" $files --title "tim-agent $TAG" --notes "tim-agent $v. macOS/Linux: brew install dev0psai/tim-agent/tim-agent. Windows: tim-agent-$v-setup.exe below (needs Node.js 22+)."
+            gh release create "$TAG" $files --title "tim-agent $TAG" --notes "tim-agent $v. macOS/Linux: brew install dev0psai/tim-agent/tim-agent. Windows: $(basename "$exe") below (needs Node.js 22+)."
           fi
