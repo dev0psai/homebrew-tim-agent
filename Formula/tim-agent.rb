@@ -1,7 +1,7 @@
-# tim-agent (ta): a lean coding agent on pi's core packages. The release tarball is installed
+# ta (formerly tim-agent): a coding agent for the terminal. The release tarball is installed
 # with npm, which comes with Homebrew's node (also the runtime ta needs).
 class TimAgent < Formula
-  desc "Lean coding agent (ta) built on pi's core packages"
+  desc "Coding agent for the terminal: small requests, any provider, extensions"
   homepage "https://github.com/dev0psai/homebrew-tim-agent"
   url "https://raw.githubusercontent.com/dev0psai/homebrew-tim-agent/main/tim-agent-0.8.77.tgz"
   sha256 "2090cb7d328aaa3167018eda2774d656115fcac623187edcb0714ca2952f1fe6"
