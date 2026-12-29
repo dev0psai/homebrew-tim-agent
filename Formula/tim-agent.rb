@@ -3,8 +3,8 @@
 class TimAgent < Formula
   desc "Coding agent for the terminal: small requests, any provider, extensions"
   homepage "https://github.com/dev0psai/homebrew-tim-agent"
-  url "https://raw.githubusercontent.com/dev0psai/homebrew-tim-agent/main/tim-agent-0.8.78.tgz"
-  sha256 "8b9e6f548e3aa770e2b626f79b0473c55c17aff1ddc8ee2e43f8c62d0a0beb9c"
+  url "https://raw.githubusercontent.com/dev0psai/homebrew-tim-agent/main/tim-agent-0.8.79.tgz"
+  sha256 "e10543fa44babbdefc924087992d6d081dbd772bef719967e53ebcb772d74884"
   license "MIT"
 
   depends_on "node"
