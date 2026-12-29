@@ -31,8 +31,12 @@ jobs:
           [ -f "$exe" ] || exe=windows/tim-agent-$v-setup.exe
           test -f "$exe" || { echo "::error::no installer for $v in $TAG"; exit 1; }
           (cd windows && sha256sum -c "$(basename "$exe").sha256")
-          (sha256sum -c "tim-agent-$v.tgz.sha256")
-          files="$exe $exe.sha256 tim-agent-$v.tgz tim-agent-$v.tgz.sha256"
+          # ta-X.Y.Z.tgz since 0.8.81 (the npm package rename), tim-agent-X.Y.Z.tgz before.
+          tgz=ta-$v.tgz
+          [ -f "$tgz" ] || tgz=tim-agent-$v.tgz
+          test -f "$tgz" || { echo "::error::no tarball for $v in $TAG"; exit 1; }
+          sha256sum -c "$tgz.sha256"
+          files="$exe $exe.sha256 $tgz $tgz.sha256"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" $files --clobber
           else
