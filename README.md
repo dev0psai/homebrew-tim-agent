@@ -3,8 +3,8 @@
 # homebrew-tim-agent
 
 > **Renamed:** tim-agent is now **ta**. Install from the new tap: `brew install dev0psai/ta/ta`
-> (an install from this tap moves there by itself on its next `ta update`). This tap still gets
-> releases for a while, then stops.
+> (an install from this tap moves there by itself on its next `ta update`). This tap is archived:
+> its formula stays at 0.8.83, the version that moves an install to the new tap.
 
 tim-agent (`ta`): a coding agent for the terminal.
 
