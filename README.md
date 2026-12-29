@@ -1,3 +1,5 @@
+<img src="img/ta-icon.png" width="80" align="right" alt="ta icon">
+
 # homebrew-tim-agent
 
 > **Renamed:** tim-agent is now **ta**. Install from the new tap: `brew install dev0psai/ta/ta`
