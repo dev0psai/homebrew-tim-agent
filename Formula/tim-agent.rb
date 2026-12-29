@@ -16,7 +16,9 @@ class TimAgent < Formula
     system "npm", "install", "--prefix=#{libexec}", "--no-fund", "--no-audit", "--ignore-scripts", "--install-links", "#{buildpath}"
     # npm resolves the dependencies' ^ ranges afresh for a package dir; npm ci inside it follows
     # the shipped npm-shrinkwrap.json, so they are exactly the tree the release checked.
-    pkg = libexec/"node_modules/tim-agent"
+    # The npm package is "ta" (it was "tim-agent" before 0.8.81): take whichever npm installed.
+    pkg = %w[ta tim-agent].map { |n| libexec/"node_modules"/n }.find { |d| (d/"package.json").exist? }
+    odie "npm did not install the package" unless pkg
     cd(pkg) { system "npm", "ci", "--omit=dev", "--ignore-scripts", "--no-fund", "--no-audit" } if (pkg/"npm-shrinkwrap.json").exist?
     cli = pkg/"dist/cli.js"
     chmod 0755, cli
